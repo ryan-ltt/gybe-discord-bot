@@ -5,9 +5,9 @@
   "main": "src/index.js",
   "type": "module",
   "scripts": {
-    "start": "node --max-old-space-size=64 --max-semi-space-size=1 src/index.js",
-    "deploy": "node deploy-commands.js",
-    "clueless-history": "node scripts/clueless-history.js"
+    "start": "bun --smol src/index.js",
+    "deploy": "bun deploy-commands.js",
+    "clueless-history": "bun scripts/clueless-history.js"
   },
   "dependencies": {
     "discord.js": "^14.16.0",
