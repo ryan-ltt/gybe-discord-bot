@@ -88,3 +88,9 @@ The first build takes a few minutes. To compare memory, start one bot, let it se
 Both bots also log `[memory]` at startup and every 30 minutes.
 
 The history scan (`bun run clueless-history`) is still JS only; it's an offline tool and doesn't affect the bot's memory.
+
+### Deploying the Rust version on Railway
+
+`rust/railway.json` builds `rust/Dockerfile` instead of running Bun. To switch a service over, open its **Settings**, set **Config-as-code → Railway Config File** to `rust/railway.json`, and redeploy. Keep the same variables (`DISCORD_TOKEN`, `HOME_GUILD_ID`, and `DATA_DIR` if you use a volume); the Rust bot reads and writes the same files there. To go back to Bun, clear that setting so the root `railway.json` is used again.
+
+The first build takes several minutes; later builds reuse the compiled dependencies unless `rust/Cargo.toml` or `rust/Cargo.lock` change.
