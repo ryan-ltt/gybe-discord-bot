@@ -70,3 +70,21 @@ The bot runs on [Bun](https://bun.sh), which uses about a third less memory than
 ## Data
 
 The band list is fetched from `https://gyberecordinghelper.com/bands.json` and cached in memory for 6 hours. Setlist data for each band is fetched on demand and cached separately. New bands added to the data source appear automatically in autocomplete with no code changes or redeployment needed.
+
+## Rust version
+
+`rust/` is a port of the whole bot to Rust ([twilight](https://twilight.rs)), for comparing memory use with the Bun version. It behaves the same and reads and writes the same files (`.env`, `src/data/*.json`), so you can switch between the two. Run only one at a time: both would answer every command and react to the weekly target.
+
+Install Rust from [rustup.rs](https://rustup.rs), then from the repo root:
+```
+cargo run --release --manifest-path rust/Cargo.toml            # start the bot
+cargo run --release --manifest-path rust/Cargo.toml -- deploy  # register slash commands
+```
+The first build takes a few minutes. To compare memory, start one bot, let it settle, and in another terminal run:
+```
+.\rust\measure-memory.ps1 -Name gybe-bot   # Rust
+.\rust\measure-memory.ps1 -Name bun        # Bun
+```
+Both bots also log `[memory]` at startup and every 30 minutes.
+
+The history scan (`bun run clueless-history`) is still JS only; it's an offline tool and doesn't affect the bot's memory.

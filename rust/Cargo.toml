@@ -1,0 +1,38 @@
+[package]
+name = "gybe-bot"
+version = "0.1.0"
+edition = "2024"
+description = "Rust port of the GYBE setlist Discord bot, for comparing memory use with the Bun version"
+publish = false
+
+[dependencies]
+# Gateway without transport compression, like the discord.js bot (no zlib-sync)
+twilight-gateway = { version = "0.18", default-features = false, features = ["rustls-platform-verifier", "twilight-http"] }
+twilight-http = { version = "0.18", default-features = false, features = ["rustls-platform-verifier"] }
+twilight-model = "0.18"
+twilight-util = { version = "0.18", features = ["builder", "permission-calculator"] }
+
+# Plain HTTPS for the setlist site, Supabase and Discord's message search,
+# reusing the hyper/rustls stack twilight-http already pulls in
+hyper = { version = "1", features = ["client", "http1", "http2"] }
+hyper-util = { version = "0.1", features = ["client-legacy", "http1", "http2", "tokio"] }
+hyper-rustls = { version = "0.27", default-features = false, features = ["http1", "http2", "tls12", "ring", "rustls-platform-verifier"] }
+http-body-util = "0.1"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+tokio = { version = "1", features = ["rt", "macros", "time", "signal", "sync"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+chrono-tz = { version = "0.10", default-features = false }
+regex = { version = "1", default-features = false, features = ["std", "perf", "unicode-perl", "unicode-case"] }
+dotenvy = "0.15"
+fastrand = "2"
+memory-stats = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
