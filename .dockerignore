@@ -1,0 +1,9 @@
+.git
+.env
+node_modules
+cache
+rust/target
+src/data/activity.json
+src/data/clueless.json
+src/data/message-counts.json
+src/data/weeklyTarget.json

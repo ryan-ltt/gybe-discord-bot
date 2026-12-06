@@ -4,3 +4,4 @@ src/data/activity.json
 src/data/clueless.json
 src/data/message-counts.json
 src/data/weeklyTarget.json
+rust/target/
