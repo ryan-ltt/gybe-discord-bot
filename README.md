@@ -67,7 +67,18 @@ The first build takes a few minutes. The bot logs `[memory]` at startup and ever
 
 ## Deploying on Railway
 
-`rust/railway.json` builds `rust/Dockerfile`. In the service's **Settings**, set **Config-as-code → Railway Config File** to `rust/railway.json`, and set the variables `DISCORD_TOKEN`, `HOME_GUILD_ID`, and `DATA_DIR` if you use a volume. The first build takes several minutes; later builds reuse the compiled dependencies unless `rust/Cargo.toml` or `rust/Cargo.lock` change.
+Railway builds the bot from `rust/Dockerfile`. Set these service variables:
+
+| Variable | Value |
+|----------|-------|
+| `RAILWAY_DOCKERFILE_PATH` | `rust/Dockerfile` |
+| `DISCORD_TOKEN` | your bot token |
+| `HOME_GUILD_ID` | your server id |
+| `DATA_DIR` | the volume's mount path, if you use a volume |
+
+Leave the start command in **Settings** empty; the Dockerfile starts the bot. Optionally, under **Settings**, set the restart policy to **On Failure** and the watch paths to `rust/**` and `src/data/clueless-history.json`, so README and JS changes don't trigger rebuilds.
+
+The first build takes several minutes; later builds reuse the compiled dependencies unless `rust/Cargo.toml` or `rust/Cargo.lock` change.
 
 ## Data
 
@@ -83,7 +94,7 @@ bun run deploy   # register slash commands
 bun start
 ```
 
-On Railway, clear the **Railway Config File** setting so the root `railway.json` (Bun) is used.
+To run it on Railway instead, delete the `RAILWAY_DOCKERFILE_PATH` variable, clear any watch paths, and set the start command to `bun --smol src/index.js`.
 
 To compare memory, start one bot, let it settle, and in another terminal run:
 ```
