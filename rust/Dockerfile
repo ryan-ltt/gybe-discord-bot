@@ -1,4 +1,5 @@
-# Rust bot image for Railway. Build context is the repo root:
+# Rust bot image for Railway, which uses it when the service variable
+# RAILWAY_DOCKERFILE_PATH is rust/Dockerfile. Build context is the repo root:
 #   docker build -f rust/Dockerfile .
 
 FROM rust:1-slim-bookworm AS build
